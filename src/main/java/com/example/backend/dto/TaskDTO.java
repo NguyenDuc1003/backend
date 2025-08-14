@@ -1,0 +1,78 @@
+package com.example.backend.dto;
+
+import java.time.LocalDate;
+
+public class TaskDTO {
+    private Long id;
+    private String name;
+    private String status;
+    private LocalDate dueDate;
+    private LocalDate timelineStart;
+    private LocalDate timelineEnd;
+    private String notes;
+    private Long groupId; // ánh xạ group theo id
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public LocalDate getTimelineStart() {
+        return timelineStart;
+    }
+
+    public void setTimelineStart(LocalDate timelineStart) {
+        this.timelineStart = timelineStart;
+    }
+
+    public LocalDate getTimelineEnd() {
+        return timelineEnd;
+    }
+
+    public void setTimelineEnd(LocalDate timelineEnd) {
+        this.timelineEnd = timelineEnd;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public Long getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(Long groupId) {
+        this.groupId = groupId;
+    }
+}
