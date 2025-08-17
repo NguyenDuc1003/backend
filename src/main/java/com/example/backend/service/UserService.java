@@ -13,5 +13,5 @@ public interface UserService {
     String saveLogo(MultipartFile file) throws IOException;
     UserDTO updateUser(Long id, UserDTO userDTO, MultipartFile avatarFile) throws IOException;
     List<UserDTO> getAllUsers();
-
+    UserDTO createUser(UserDTO userDTO, MultipartFile avatarFile) throws IOException;
 }

@@ -9,13 +9,13 @@ public class ProjectUserDTO {
     private String status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    
+
     // User info
     private Long userId;
     private String userName;
     private String fullName;
     private String email;
-    
+
     // Project info
     private Long projectId;
     private String projectName;
@@ -24,9 +24,8 @@ public class ProjectUserDTO {
     public ProjectUserDTO() {}
 
     public ProjectUserDTO(Long id, String role, LocalDateTime joinedAt, String status,
-                         LocalDateTime createdAt, LocalDateTime updatedAt, Long userId,
-                         String userName, String fullName, String email, Long projectId,
-                         String projectName) {
+            LocalDateTime createdAt, LocalDateTime updatedAt, Long userId, String userName,
+            String fullName, String email, Long projectId, String projectName) {
         this.id = id;
         this.role = role;
         this.joinedAt = joinedAt;
@@ -126,15 +125,16 @@ public class ProjectUserDTO {
         return projectId;
     }
 
-    public void setProjectId(Long projectId) {
-        this.projectId = projectId;
+    public void setProjectId(Object projectId) {
+        this.projectId = (Long) projectId;
     }
 
     public String getProjectName() {
         return projectName;
     }
 
-    public void setProjectName(String projectName) {
-        this.projectName = projectName;
+    public void setProjectName(Object projectName) {
+        this.projectName = (String) projectName;
     }
+
 }

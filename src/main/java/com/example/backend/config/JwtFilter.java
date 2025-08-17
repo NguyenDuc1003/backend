@@ -31,6 +31,8 @@ public class JwtFilter extends OncePerRequestFilter {
         String username = null;
         String jwt = null;
 
+
+
         if (header != null && header.startsWith("Bearer ")) {
             jwt = header.substring(7);
             username = jwtUtil.extractUsername(jwt);

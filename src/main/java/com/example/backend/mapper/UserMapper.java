@@ -2,6 +2,7 @@ package com.example.backend.mapper;
 
 import com.example.backend.dto.PermissionDTO;
 import com.example.backend.dto.UserDTO;
+import com.example.backend.dto.UserTeamDTO;
 import com.example.backend.entity.User;
 import com.example.backend.entity.User_Role;
 import org.mapstruct.Mapper;
@@ -17,10 +18,10 @@ public interface UserMapper {
     @Mapping(target = "role", ignore = true)
     @Mapping(target = "department", ignore = true)
     @Mapping(target = "projectUser", ignore = true)
-    @Mapping(target = "userTeam", ignore = true)
+    @Mapping(source = "userTeam", target = "userTeam")
     User toEntity(UserDTO dto);
-
     // Chuyển từ User sang UserDTO, bao gồm cả thông tin về role và permission
+
     default UserDTO toDTO(User entity) {
         if (entity == null) {
             return null;
@@ -30,9 +31,10 @@ public interface UserMapper {
         dto.setId(entity.getId());
         dto.setUserName(entity.getUserName());
         dto.setEmail(entity.getEmail());
-        dto.setPassword(entity.getPassword()); // Lưu ý, có thể cần phải ẩn password nếu không muốn trả về
+        dto.setPassword(entity.getPassword()); // Lưu ý, có thể cần phải ẩn password nếu không muốn
+                                               // trả về
         dto.setAvatar(entity.getAvatar());
-        
+
         // Map các trường bổ sung
         dto.setTelephone(entity.getTelephone());
         dto.setPosition(entity.getPosition());
@@ -46,19 +48,36 @@ public interface UserMapper {
         dto.setUpdatedAt(entity.getUpdatedAt());
         dto.setJoindate(entity.getJoindate());
         dto.setLastLogin(entity.getLastLogin());
-        
+
         // Map department info
         if (entity.getDepartment() != null) {
             dto.setDepartmentId(entity.getDepartment().getDepartmentId());
             dto.setDepartmentName(entity.getDepartment().getDepartmentName());
         }
 
-        // TODO: Map job relationships after getter/setter are added to User entity
-        // if (entity.getAssignedJobs() != null) {
-        //     dto.setAssignedJobIds(entity.getAssignedJobs().stream()
-        //         .map(job -> job.getJobId())
-        //         .collect(Collectors.toList()));
-        // }
+
+        if (entity.getUserTeam() != null && !entity.getUserTeam().isEmpty()) {
+            dto.setUserTeam(entity.getUserTeam().stream().map(userTeam -> {
+                UserTeamDTO utd = new UserTeamDTO();
+                utd.setId(userTeam.getId()); // id của quan hệ user_team
+
+                if (userTeam.getUser() != null) {
+                    utd.setUserId(userTeam.getUser().getId()); // lấy userId đúng
+                }
+
+                if (userTeam.getTeam() != null) {
+                    utd.setTeamId(userTeam.getTeam().getTeamId());
+                    utd.setTeamName(userTeam.getTeam().getTeamName());
+                }
+
+                utd.setRoleInTeam(userTeam.getRoleInTeam());
+                utd.setStatus(userTeam.getStatus());
+                utd.setJoinedAt(userTeam.getJoinedAt());
+                return utd;
+            }).collect(Collectors.toList()));
+        }
+
+
 
         // Kiểm tra xem entity có role không, nếu có thì lấy thông tin về role và permission
         if (entity.getUserRole() != null && !entity.getUserRole().isEmpty()) {
@@ -69,21 +88,19 @@ public interface UserMapper {
             dto.setRoleName(userRole.getRole().getName());
 
             dto.setPermissions(userRole.getRole().getRolePermissions().stream()
-                    .map(rp -> new PermissionDTO(
-                            rp.getPermission().getId(),
-                            rp.getPermission().getCode(),
-                            rp.getPermission().getDescription(),
-                            rp.getPermission().getModule().getId(),
-                            rp.getPermission().getType(), // thêm type
+                    .map(rp -> new PermissionDTO(rp.getPermission().getId(),
+                            rp.getPermission().getCode(), rp.getPermission().getDescription(),
+                            rp.getPermission().getModule().getId(), rp.getPermission().getType(), // thêm
+                                                                                                  // type
                             rp.getPermission().getModule().getName() // thêm module name
-                    ))
-                    .collect(Collectors.toList()));
+                    )).collect(Collectors.toList()));
 
         }
 
         return dto;
     }
-    
+
     List<UserDTO> toDTOList(List<User> userList);
+
     List<User> toEntityList(List<UserDTO> userDTOList);
 }

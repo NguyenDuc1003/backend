@@ -37,6 +37,7 @@ public class UserController {
 
     @Autowired
     private UserRoleService userRoleService;
+
     @PostMapping("/register")
     public ResponseEntity<UserDTO> register(@RequestBody UserDTO userDTO) {
         UserDTO createdUser = userService.register(userDTO);
@@ -71,8 +72,10 @@ public class UserController {
         UserDTO updatedUser = userService.updateUser(id, userDTO, avatarFile);
         return ResponseEntity.ok(updatedUser);
     }
+
     @PostMapping("/{userId}/roles/{roleId}")
-    public ResponseEntity<String> assignRoleToUser(@PathVariable Long userId, @PathVariable Long roleId) {
+    public ResponseEntity<String> assignRoleToUser(@PathVariable Long userId,
+            @PathVariable Long roleId) {
         try {
             userRoleService.assignRoleToUser(userId, roleId);
             return ResponseEntity.ok("Role assigned to user successfully.");
@@ -80,6 +83,7 @@ public class UserController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
     @GetMapping("/all")
     public ResponseEntity<List<UserDTO>> getAllUsers() {
         try {
@@ -94,12 +98,19 @@ public class UserController {
 
 
     @DeleteMapping("/{userId}/roles/{roleId}")
-    public ResponseEntity<String> removeRoleFromUser(@PathVariable Long userId, @PathVariable Long roleId) {
+    public ResponseEntity<String> removeRoleFromUser(@PathVariable Long userId,
+            @PathVariable Long roleId) {
         try {
             userRoleService.removeRoleFromUser(userId, roleId);
             return ResponseEntity.ok("Role removed from user successfully.");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
+    }
+
+    @PostMapping
+    public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO) throws IOException {
+        UserDTO createdUser = userService.createUser(userDTO, null);
+        return ResponseEntity.ok(createdUser);
     }
 }

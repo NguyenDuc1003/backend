@@ -38,13 +38,10 @@ public class User {
     private LocalDateTime updatedAt;
     private LocalDateTime joindate;
     private LocalDateTime lastLogin;
-
     @Column(name = "avatar")
     private String avatar;
-
     @OneToMany(mappedBy = "user", fetch = FetchType.EAGER)
     private Set<User_Role> userRole;
-
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department department;
@@ -297,5 +294,7 @@ public class User {
         this.projectUser = projectUser;
         return this;
     }
+
+
 }
 

@@ -22,27 +22,27 @@ public class Project {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long projectId;
-    
+
     @Column(name = "project_name", nullable = false, unique = true)
     private String projectName;
     private String description;
-    private String status;//tranng thai cua du an
-    private String priority;//muc do uu tien cua du an
-    private String progress;//tien do cua du an
+    private String status;// tranng thai cua du an
+    private String priority;// muc do uu tien cua du an
+    private String progress;// tien do cua du an
     private LocalDate startDate;
     private LocalDate endDate;
-    private float budget;//ngan sach cho du an
+    private float budget;// ngan sach cho du an
     private LocalDate createdAt;
     private LocalDate updatedAt;
-    
+
     @ManyToOne
     @JoinColumn(name = "company_id")
     private Company company;
-    
+
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department department;
-    
+
     @OneToMany(mappedBy = "project", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Project_user> projectUsers = new ArrayList<>();
 
@@ -55,13 +55,12 @@ public class Project {
     @OneToMany(mappedBy = "project", fetch = FetchType.LAZY)
     private List<Job> jobs = new ArrayList<>();
 
-    
+
     public Project() {}
 
     public Project(Long projectId, String projectName, String description, String status,
-                  String priority, String progress, LocalDate startDate, LocalDate endDate,
-                  float budget, LocalDate createdAt, LocalDate updatedAt, Company company,
-                  Department department) {
+            String priority, String progress, LocalDate startDate, LocalDate endDate, float budget,
+            LocalDate createdAt, LocalDate updatedAt, Company company, Department department) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.description = description;
@@ -196,5 +195,10 @@ public class Project {
 
     public void setProjectTeams(List<ProjectTeam> projectTeams) {
         this.projectTeams = projectTeams;
+    }
+
+    public Object getId() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getId'");
     }
 }

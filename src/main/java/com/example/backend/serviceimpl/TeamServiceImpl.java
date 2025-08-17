@@ -26,7 +26,6 @@ import com.example.backend.service.TeamService;
 @Service
 
 public class TeamServiceImpl implements TeamService {
-    
     @Autowired
     private TeamRepository teamRepository;
     @Autowired
@@ -38,73 +37,25 @@ public class TeamServiceImpl implements TeamService {
     @Autowired
     private ProjectRepository projectRepository;
     @Override
-public TeamDTO createTeam(TeamDTO teamDTO) {
-    if (teamRepository.existsByTeamName(teamDTO.getTeamName())) {
-        throw new RuntimeException("Team already exists with name: " + teamDTO.getTeamName());
-    }
-
-    Department department = null;
-    if (teamDTO.getDepartmentId() != null) {
-        department = departmentRepository.findById(teamDTO.getDepartmentId())
-            .orElseThrow(() -> new RuntimeException("Department not found with id: " + teamDTO.getDepartmentId()));
-    }
-
-    Team team = teamMapper.toEntity(teamDTO);
-    team.setDepartment(department);
-    team.setCreatedAt(LocalDateTime.now());
-    team.setUpdatedAt(LocalDateTime.now());
-
-   List<UserTeam> userTeams = new ArrayList<>();
-
-if (teamDTO.getUserTeam() != null && !teamDTO.getUserTeam().isEmpty()) {
-    for (UserTeamDTO userTeamDTO : teamDTO.getUserTeam()) {
-        User user = userRepository.findById(userTeamDTO.getUserId())
-            .orElseThrow(() -> new RuntimeException("User not found with id: " + userTeamDTO.getUserId()));
-
-        UserTeam userTeam = new UserTeam();
-        userTeam.setUser(user);
-        userTeam.setTeam(team);
-        userTeam.setCreatedAt(LocalDateTime.now());
-        userTeam.setUpdatedAt(LocalDateTime.now());
-        userTeam.setJoinedAt(LocalDateTime.now());
-        
-        // ✅ Sử dụng roleInTeam từ DTO thay vì hard-code "Member"
-        userTeam.setRoleInTeam(userTeamDTO.getRoleInTeam() != null ? userTeamDTO.getRoleInTeam() : "Member");
-        userTeam.setStatus(userTeamDTO.getStatus() != null ? userTeamDTO.getStatus() : "Active");
-
-        userTeams.add(userTeam);
-    }
-}
-
-team.setUserTeam(userTeams);
-
-    // --- Handle projectUser (ProjectTeam) ---
-    List<ProjectTeam> projectTeams = new ArrayList<>();
-    if (teamDTO.getProjectTeams() != null) {
-        for (ProjectTeamDTO projectTeamDTO : teamDTO.getProjectTeams()) {
-            if (projectTeamDTO.getProjectId() == null) continue;
-
-            Project project = projectRepository.findById(projectTeamDTO.getProjectId())
-                .orElseThrow(() -> new RuntimeException("Project not found with id: " + projectTeamDTO.getProjectId()));
-
-            ProjectTeam projectTeam = new ProjectTeam();
-            projectTeam.setProject(project);
-            projectTeam.setTeam(team);
-            
-            projectTeam.setRoleInProject(projectTeamDTO.getRoleInProject() != null ? projectTeamDTO.getRoleInProject() : "Member");
-            projectTeam.setStatus(projectTeamDTO.getStatus() != null ? projectTeamDTO.getStatus() : "Active");
-            projectTeam.setAssignedAt(LocalDateTime.now());
-            projectTeam.setCreatedAt(LocalDateTime.now());
-            projectTeam.setUpdatedAt(LocalDateTime.now());
-            projectTeams.add(projectTeam);
+    public TeamDTO createTeam(TeamDTO teamDTO) {
+        if (teamRepository.existsByTeamName(teamDTO.getTeamName())) {
+            throw new RuntimeException("Team already exists with name: " + teamDTO.getTeamName());
         }
+
+        Department department = departmentRepository.findById(teamDTO.getDepartmentId())
+                .orElseThrow(() -> new RuntimeException("Department not found"));
+
+        Team team = teamMapper.toEntity(teamDTO);
+        team.setDepartment(department);
+        team.setCreatedAt(LocalDateTime.now());
+        team.setUpdatedAt(LocalDateTime.now());
+
+        team.setUserTeam(buildUserTeams(teamDTO.getUserTeam(), team));
+        team.setProjectTeams(buildProjectTeams(teamDTO.getProjectTeams(), team));
+
+        Team savedTeam = teamRepository.save(team);
+        return teamMapper.toDTO(savedTeam);
     }
-    team.setProjectTeams(projectTeams);
-
-    Team savedTeam = teamRepository.save(team);
-    return teamMapper.toDTO(savedTeam);
-}
-
     @Override
     public TeamDTO updateTeam(Long teamId, TeamDTO teamDTO) {
        Team existingTeam = teamRepository.findById(teamId)
@@ -128,7 +79,6 @@ team.setUserTeam(userTeams);
             throw new RuntimeException("Team not found with id: " + teamId);
         }
        teamRepository.deleteById(teamId);
-       
     }
     @Override
     public TeamDTO getTeamById(Long teamId) {
@@ -149,5 +99,46 @@ team.setUserTeam(userTeams);
         }
         return teamMapper.toDTO(team);
        }
+    private List<UserTeam> buildUserTeams(List<UserTeamDTO> userTeamDTOs, Team team) {
+        List<UserTeam> userTeams = new ArrayList<>();
 
+        if (userTeamDTOs != null && !userTeamDTOs.isEmpty()) {
+            for (UserTeamDTO dto : userTeamDTOs) {
+                User user = userRepository.findById(dto.getUserId())
+                        .orElseThrow(() -> new RuntimeException("User not found with id: " + dto.getUserId()));
+                UserTeam userTeam = new UserTeam();
+                userTeam.setTeam(team);
+                userTeam.setUser(user);
+                userTeam.setRoleInTeam(dto.getRoleInTeam() != null ? dto.getRoleInTeam() : "Member");
+                userTeam.setStatus(dto.getStatus() != null ? dto.getStatus() : "Active");
+                userTeam.setJoinedAt(LocalDateTime.now());
+                userTeam.setCreatedAt(LocalDateTime.now());
+                userTeam.setUpdatedAt(LocalDateTime.now());
+
+                userTeams.add(userTeam);
+            }
+        }
+        return userTeams;
+    }
+    private List<ProjectTeam> buildProjectTeams(List<ProjectTeamDTO> projectTeamDTOs, Team team) {
+        List<ProjectTeam> projectTeams = new ArrayList<>();
+
+        if (projectTeamDTOs != null && !projectTeamDTOs.isEmpty()) {
+            for (ProjectTeamDTO dto : projectTeamDTOs) {
+                Project project = projectRepository.findById(dto.getProjectId())
+                        .orElseThrow(() -> new RuntimeException("Project not found with id: " + dto.getProjectId()));
+                ProjectTeam projectTeam = new ProjectTeam();
+                projectTeam.setTeam(team);
+                projectTeam.setProject(project);
+                projectTeam.setRoleInProject(dto.getRoleInProject() != null ? dto.getRoleInProject() : "Member");
+                projectTeam.setStatus(dto.getStatus() != null ? dto.getStatus() : "Active");
+                projectTeam.setAssignedAt(LocalDateTime.now());
+                projectTeam.setCreatedAt(LocalDateTime.now());
+                projectTeam.setUpdatedAt(LocalDateTime.now());
+
+                projectTeams.add(projectTeam);
+            }
+        }
+        return projectTeams;
+    }
 }

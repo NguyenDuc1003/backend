@@ -1,9 +1,10 @@
 package com.example.backend.dto;
 
 import java.time.LocalDateTime;
+import com.example.backend.entity.Team;
 
 public class UserTeamDTO {
-    
+
     private Long id;
     private Long userId;
     private UserDTO user;
@@ -16,10 +17,11 @@ public class UserTeamDTO {
     private LocalDateTime updatedAt;
 
     // Constructor không tham số
-    public UserTeamDTO() {
-    }
+    public UserTeamDTO() {}
 
-    public UserTeamDTO(Long id, Long userId, UserDTO user, Long teamId, String teamName, LocalDateTime joinedAt, String status, String roleInTeam, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public UserTeamDTO(Long id, Long userId, UserDTO user, Long teamId, String teamName,
+            LocalDateTime joinedAt, String status, String roleInTeam, LocalDateTime createdAt,
+            LocalDateTime updatedAt) {
         this.id = id;
         this.userId = userId;
         this.user = user;

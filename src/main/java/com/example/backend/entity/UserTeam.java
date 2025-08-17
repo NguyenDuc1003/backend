@@ -4,17 +4,15 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(
-        name = "user_team",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"userId", "teamId"})
-)
+@Table(name = "user_team",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"userId", "teamId"}))
 public class UserTeam {
-    
+
     @Id
     @Column(name = "id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     @ManyToOne
     @JoinColumn(name = "userId", referencedColumnName = "id")
     private User user;
@@ -22,16 +20,16 @@ public class UserTeam {
     @ManyToOne
     @JoinColumn(name = "teamId", referencedColumnName = "teamId")
     private Team team;
-    
+
     @Column(name = "joined_at")
     private LocalDateTime joinedAt;
-    
+
     @Column(name = "status")
     private String status; // ACTIVE, INACTIVE
-    
+
     @Column(name = "role_in_team")
     private String roleInTeam; // MEMBER, LEADER, CAPTAIN
-    
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -40,9 +38,8 @@ public class UserTeam {
         super();
     }
 
-    public UserTeam(Long id, User user, Team team, LocalDateTime joinedAt,
-                    String status, String roleInTeam, LocalDateTime createdAt,
-                    LocalDateTime updatedAt) {
+    public UserTeam(Long id, User user, Team team, LocalDateTime joinedAt, String status,
+            String roleInTeam, LocalDateTime createdAt, LocalDateTime updatedAt) {
         super();
         this.id = id;
         this.user = user;

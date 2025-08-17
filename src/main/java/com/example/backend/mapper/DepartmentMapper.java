@@ -5,6 +5,7 @@ import com.example.backend.entity.Department;
 import org.mapstruct.*;
 
 import java.util.List;
+
 @Mapper(componentModel = "spring", uses = {TeamMapper.class, UserMapper.class})
 public interface DepartmentMapper {
 
@@ -20,6 +21,7 @@ public interface DepartmentMapper {
     Department toEntity(DepartmentDTO departmentDTO);
 
     List<DepartmentDTO> toDTOList(List<Department> departmentList);
+
     List<Department> toEntityList(List<DepartmentDTO> departmentDTOList);
 
     @Mapping(target = "teams", ignore = true) // Không update teams khi PUT

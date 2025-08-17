@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import com.example.backend.entity.User;
 
 public class UserDTO {
     private Long id;
@@ -40,12 +41,12 @@ public class UserDTO {
     private LocalDateTime joindate;
     private LocalDateTime lastLogin;
 
-    // Department info
     private Long departmentId;
     private String departmentName;
-    
+
     // Job relationships
     private List<UserTeamDTO> userTeam;
+    private List<ProjectUserDTO> projectUser;
     private List<Long> assignedJobIds;
     private List<Long> jobGroupIds;
     private List<Long> jobUserIds;
@@ -253,29 +254,29 @@ public class UserDTO {
         this.departmentName = departmentName;
         return this;
     }
-    
+
     public List<Long> getAssignedJobIds() {
         return assignedJobIds;
     }
-    
+
     public UserDTO setAssignedJobIds(List<Long> assignedJobIds) {
         this.assignedJobIds = assignedJobIds;
         return this;
     }
-    
+
     public List<Long> getJobGroupIds() {
         return jobGroupIds;
     }
-    
+
     public UserDTO setJobGroupIds(List<Long> jobGroupIds) {
         this.jobGroupIds = jobGroupIds;
         return this;
     }
-    
+
     public List<Long> getJobUserIds() {
         return jobUserIds;
     }
-    
+
     public UserDTO setJobUserIds(List<Long> jobUserIds) {
         this.jobUserIds = jobUserIds;
         return this;
@@ -284,9 +285,19 @@ public class UserDTO {
     public List<UserTeamDTO> getUserTeam() {
         return userTeam;
     }
-    
+
     public UserDTO setUserTeam(List<UserTeamDTO> userTeam) {
         this.userTeam = userTeam;
         return this;
     }
+
+    public List<ProjectUserDTO> getProjectUser() {
+        return projectUser;
+    }
+
+    public UserDTO setProjectUser(List<ProjectUserDTO> projectUser) {
+        this.projectUser = projectUser;
+        return this;
+    }
+
 }

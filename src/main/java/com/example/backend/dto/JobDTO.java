@@ -18,8 +18,6 @@ public class JobDTO {
     private LocalDateTime estimatedHours;
     private LocalDateTime actualHours;
     private BigDecimal position;
-    
-    // Foreign key references
     private Long jobGroupId;
     private String jobGroupName;
     private Long assigneeId;
