@@ -7,7 +7,9 @@ import java.util.List;
 
 public class JobDTO {
     private Long jobId;
+    private String jobName;
     private String title;
+    
     private String description;
     private String status;
     private String priority;
@@ -24,20 +26,19 @@ public class JobDTO {
     private String assigneeName;
     private Long projectId;
     private String projectName;
-    
-    // Collections (use simple data instead of full DTOs to avoid circular references)
     private List<Long> jobTimeLineIds;
     private List<Long> jobUserIds;
 
     // Constructors
     public JobDTO() {}
 
-    public JobDTO(Long jobId, String title, String description, String status, String priority,
+    public JobDTO(Long jobId, String jobName, String title, String description, String status, String priority,
                   LocalDate dueDate, LocalDate startDate, LocalDate createdDate, LocalDate updatedDate,
                   LocalDateTime estimatedHours, LocalDateTime actualHours, BigDecimal position,
                   Long jobGroupId, String jobGroupName, Long assigneeId, String assigneeName,
                   Long projectId, String projectName) {
         this.jobId = jobId;
+        this.jobName = jobName;
         this.title = title;
         this.description = description;
         this.status = status;
@@ -64,6 +65,14 @@ public class JobDTO {
 
     public void setJobId(Long jobId) {
         this.jobId = jobId;
+    }
+
+    public String getJobName() {
+        return jobName;
+    }
+
+    public void setJobName(String jobName) {
+        this.jobName = jobName;
     }
 
     public String getTitle() {

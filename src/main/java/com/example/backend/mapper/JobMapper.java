@@ -19,7 +19,7 @@ public interface JobMapper {
     @Mapping(source = "jobUsers", target = "jobUserIds", qualifiedByName = "mapJobUserIds")
     JobDTO toDTO(Job job);
 
-    @Mapping(source = "jobGroupId", target = "jobGroup.id")
+    // @Mapping(source = "jobGroupId", target = "jobGroup.id")
     @Mapping(source = "assigneeId", target = "assignee.id")
     @Mapping(source = "projectId", target = "project.projectId")
     @Mapping(target = "jobTimeLines", ignore = true)
@@ -31,7 +31,8 @@ public interface JobMapper {
 
     @Mapping(target = "jobTimeLines", ignore = true)
     @Mapping(target = "jobUsers", ignore = true)
-    @Mapping(target = "jobGroup", ignore = true)
+    // @Mapping(target = "jobGroup", ignore = true)
+    @Mapping(target = "jobId", ignore = true)
     @Mapping(target = "assignee", ignore = true)
     @Mapping(target = "project", ignore = true)
     void updateEntityFromDTO(JobDTO jobDTO, @MappingTarget Job job);

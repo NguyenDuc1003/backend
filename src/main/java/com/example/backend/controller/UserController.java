@@ -14,10 +14,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
 import java.util.List;
-
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/users")
@@ -95,8 +93,6 @@ public class UserController {
         }
     }
 
-
-
     @DeleteMapping("/{userId}/roles/{roleId}")
     public ResponseEntity<String> removeRoleFromUser(@PathVariable Long userId,
             @PathVariable Long roleId) {
@@ -107,10 +103,15 @@ public class UserController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
-
+  
     @PostMapping
     public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO) throws IOException {
         UserDTO createdUser = userService.createUser(userDTO, null);
         return ResponseEntity.ok(createdUser);
     }
+    // @GetMapping("/{id}")
+    // public ResponseEntity<UserDTO> getUserById(@PathVariable Long id){
+    //     UserDTO getuser = userService.getUserById(id);
+    //     return ResponseEntity.ok(getuser);
+    // }
 }

@@ -14,4 +14,5 @@ public interface UserService {
     UserDTO updateUser(Long id, UserDTO userDTO, MultipartFile avatarFile) throws IOException;
     List<UserDTO> getAllUsers();
     UserDTO createUser(UserDTO userDTO, MultipartFile avatarFile) throws IOException;
+    UserDTO getUserById(Long id);
 }

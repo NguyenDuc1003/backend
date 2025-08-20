@@ -22,7 +22,7 @@ public class Job {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long jobId;
-
+    private String jobName;
     private String title;//tiêu đề công việc;
     private String description;//mô tả cho công việc
     private String status;//trạng thái công việc
@@ -35,7 +35,7 @@ public class Job {
     private LocalDateTime actualHours;//thời gian thực tế hoàn thành công việc
     private BigDecimal position;//vị trí công việc kéo thả để cho ưu tiên công việc
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "job_group_id", nullable = false)
+    @JoinColumn(name = "job_group_id")
     private JobGroup jobGroup;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -55,9 +55,10 @@ public class Job {
     // Constructors
     public Job() {}
 
-    public Job(String title, String description, String status, String priority, LocalDate dueDate,
+    public Job(String jobName, String title, String description, String status, String priority, LocalDate dueDate,
                LocalDate startDate, LocalDateTime estimatedHours, BigDecimal position,
                JobGroup jobGroup, User assignee, Project project) {
+        this.jobName = jobName;
         this.title = title;
         this.description = description;
         this.status = status;
@@ -80,6 +81,14 @@ public class Job {
 
     public void setJobId(Long jobId) {
         this.jobId = jobId;
+    }
+
+    public String getJobName() {
+        return jobName;
+    }
+
+    public void setJobName(String jobName) {
+        this.jobName = jobName;
     }
 
     public String getTitle() {

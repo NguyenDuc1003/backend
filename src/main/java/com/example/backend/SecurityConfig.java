@@ -45,25 +45,25 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(
-                        session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(
-                        auth -> auth.requestMatchers("/api/users/register", "/api/users/login")
-                                .permitAll().requestMatchers("/api/groups/**").permitAll()
-                                .requestMatchers("/api/boards/**").permitAll()
-                                .requestMatchers("/api/tasks/**").permitAll()
-                                .requestMatchers("/api/roles/**").permitAll()
-                                .requestMatchers("/api/permissions/**").permitAll()
-                                .requestMatchers("/api/role-permissions/**").permitAll()
-                                .requestMatchers("/api/modules/**").permitAll()
-                                .requestMatchers("/api/users/all").permitAll()
-                                .requestMatchers("/api/companies/**").permitAll()
-                                .requestMatchers("/api/departments/**").permitAll()
-                                .requestMatchers("/api/teams/**").permitAll()
-                                .requestMatchers("/api/users/**")
-                                .hasAnyAuthority("VIEW_USER", "ADMIN", "EDIT_USER", "DELETE_USER",
-                                        "ADD_USER")
-                                .anyRequest().authenticated())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/users/register", "/api/users/login").permitAll()
+                        .requestMatchers("/api/groups/**").permitAll()
+                        .requestMatchers("/api/boards/**").permitAll()
+                        .requestMatchers("/api/tasks/**").permitAll()
+                        .requestMatchers("/api/roles/**").permitAll()
+                        .requestMatchers("/api/permissions/**").permitAll()
+                        .requestMatchers("/api/role-permissions/**").permitAll()
+                        .requestMatchers("/api/modules/**").permitAll()
+                        .requestMatchers("/api/users/all").permitAll()
+                        .requestMatchers("/api/companies/**").permitAll()
+                        .requestMatchers("/api/departments/**").permitAll()
+                         .requestMatchers("/api/teams/**").permitAll()
+                          .requestMatchers("/api/projects/**").permitAll()
+                          .requestMatchers("/api/jobs/**").permitAll()
+                        .requestMatchers("/api/users/**").hasAnyAuthority("VIEW_USER", "ADMIN","EDIT_USER", "DELETE_USER", "ADD_USER")
+                        .anyRequest().authenticated()
+                )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

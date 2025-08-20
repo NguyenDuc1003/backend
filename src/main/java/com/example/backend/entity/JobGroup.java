@@ -34,7 +34,6 @@ public class JobGroup {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id", nullable = true)
     private Project project;
@@ -51,7 +50,6 @@ public class JobGroup {
     @OneToMany(mappedBy = "jobGroup", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Job> jobs = new ArrayList<>();
 
-    // Constructors
     public JobGroup() {}
 
     public JobGroup(String jobGroupName, String description, BigDecimal position, String isCollapsed,
@@ -69,7 +67,6 @@ public class JobGroup {
         this.updatedDate = LocalDateTime.now();
     }
 
-    // Getters and Setters
     public Long getId() {
         return id;
     }

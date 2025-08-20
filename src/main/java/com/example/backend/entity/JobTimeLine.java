@@ -34,7 +34,6 @@ public class JobTimeLine {
     @JoinColumn(name = "dependency_id")
     private JobTimeLine dependency;
 
-    // Constructors
     public JobTimeLine() {}
 
     public JobTimeLine(String title, String description, LocalDateTime startDate, LocalDateTime endDate,

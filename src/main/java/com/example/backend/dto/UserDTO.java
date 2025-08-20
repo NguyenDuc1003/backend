@@ -40,7 +40,6 @@ public class UserDTO {
     private LocalDateTime updatedAt;
     private LocalDateTime joindate;
     private LocalDateTime lastLogin;
-
     private Long departmentId;
     private String departmentName;
 

@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 import com.example.backend.entity.Project;
 
 public interface ProjectRepository extends JpaRepository<Project, Long> {
-
     @Query("""
             SELECT p FROM Project p
             LEFT JOIN FETCH p.projectTeams pt
@@ -30,7 +29,6 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     WHERE p.projectId = :projectId
 """)
 Project findWithTeams(Long projectId);
-
 @Query("""
     SELECT p FROM Project p
     LEFT JOIN FETCH p.projectUsers pu

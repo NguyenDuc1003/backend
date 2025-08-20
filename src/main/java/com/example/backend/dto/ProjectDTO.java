@@ -21,11 +21,9 @@ public class ProjectDTO {
     private Long departmentId;
     private String departmentName;
     
-    // Lists for related entities
     private List<ProjectUserDTO> projectUsers;
     private List<ProjectTeamDTO> projectTeams;
 
-    // Constructors
     public ProjectDTO() {}
 
     public ProjectDTO(Long projectId, String projectName, String description, String status,

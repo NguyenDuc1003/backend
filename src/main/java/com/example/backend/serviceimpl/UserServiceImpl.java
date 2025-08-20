@@ -8,6 +8,9 @@ import com.example.backend.entity.*;
 import com.example.backend.mapper.UserMapper;
 import com.example.backend.repository.*;
 import com.example.backend.service.UserService;
+
+import jakarta.validation.OverridesAttribute;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -279,5 +282,11 @@ public class UserServiceImpl implements UserService {
             }
         }
         return userTeams;
+    }
+    @Override
+    public UserDTO getUserById(Long id){
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        return userMapper.toDTO(user);
     }
 }
